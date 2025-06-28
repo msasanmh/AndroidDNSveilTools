@@ -1,6 +1,7 @@
 ﻿using Android.Graphics;
 using AndroidDNSveilTools.DNSveil.Resource;
 using MsmhToolsClass;
+using MsmhToolsClass.MsmhAgnosticServer;
 using System.Globalization;
 
 namespace AndroidDNSveilTools;
@@ -59,7 +60,7 @@ public class DnsScanner
                 {
                     OnLogRecieved?.Invoke(this, new LogEventArgs("Scraping...", Color.Gray));
                     OnLogRecieved?.Invoke(this, new LogEventArgs(dlURL, Color.Gray));
-                    List<string> ss = await Tools.GetServersFromLinkAsync(dlURL);
+                    List<string> ss = await DnsTools.GetServersFromLinkAsync(dlURL, 20000);
                     OnLogRecieved?.Invoke(this, new LogEventArgs($"Contains {ss.Count} Servers", Color.Gray));
                     dnss.AddRange(ss);
                 }
@@ -89,7 +90,7 @@ public class DnsScanner
 
             for (int n = 0; n < lists.Count; n++)
             {
-                if (countWorkingServers >= 10) break;
+                //if (countWorkingServers >= 10) break;
 
                 List<string> list = lists[n];
 
